@@ -1,0 +1,171 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  PROJECT_OFFICER
+  MANAGER
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  DISBURSED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  passwordHash String
+  fullName     String
+  role         Role     @default(PROJECT_OFFICER)
+  createdAt    DateTime @default(now())
+
+  requestedSupports SupportRequest[] @relation("Requester")
+  approvedSupports  SupportRequest[] @relation("Approver")
+
+  @@map("users")
+}
+
+model AdministrativeUnit {
+  code       String   @id
+  name       String
+  level      Int
+  parentCode String?
+  parent     AdministrativeUnit?  @relation("ParentChild", fields: [parentCode], references: [code])
+  children   AdministrativeUnit[] @relation("ParentChild")
+
+  households Household[]
+
+  @@map("administrative_units")
+}
+
+model Household {
+  id            String   @id @default(uuid())
+  householdCode String   @unique
+  headName      String
+  locationCode  String
+  povertyStatus String
+  membersCount  Int
+  createdAt     DateTime @default(now())
+
+  location       AdministrativeUnit @relation(fields: [locationCode], references: [code])
+  attributes     HouseholdAttribute[]
+  supportRequests SupportRequest[]
+
+  @@map("households")
+}
+
+model HouseholdAttribute {
+  id             String   @id @default(uuid())
+  householdId    String
+  attributeName  String
+  attributeValue String
+  surveyDate     DateTime
+
+  household Household @relation(fields: [householdId], references: [id])
+
+  @@map("household_attributes")
+}
+
+model Donor {
+  id        String   @id @default(uuid())
+  name      String
+  type      String
+  website   String?
+  createdAt DateTime @default(now())
+
+  contacts DonorContact[]
+  projects Project[]
+
+  @@map("donors")
+}
+
+model DonorContact {
+  id          String @id @default(uuid())
+  donorId     String
+  contactName String
+  email       String
+  phoneNumber String
+  role        String
+
+  donor Donor @relation(fields: [donorId], references: [id])
+
+  @@map("donor_contacts")
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  donorId     String
+  name        String
+  code        String   @unique
+  budgetTotal Decimal  @db.Decimal(18, 2)
+  startDate   DateTime
+  endDate     DateTime
+  status      String
+
+  donor     Donor              @relation(fields: [donorId], references: [id])
+  milestones ProjectMilestone[]
+  supportRequests SupportRequest[]
+
+  @@map("projects")
+}
+
+model ProjectMilestone {
+  id          String   @id @default(uuid())
+  projectId   String
+  name        String
+  deadline    DateTime
+  isCompleted Boolean  @default(false)
+  deliverables String?
+
+  project Project @relation(fields: [projectId], references: [id])
+
+  @@map("project_milestones")
+}
+
+model SupportRequest {
+  id              String        @id @default(uuid())
+  projectId       String
+  householdId     String
+  milestoneId     String?
+  amountRequested Decimal       @db.Decimal(18, 2)
+  status          RequestStatus @default(PENDING)
+  requesterId     String
+  approverId      String?
+  createdAt       DateTime      @default(now())
+
+  project     Project     @relation(fields: [projectId], references: [id])
+  household   Household   @relation(fields: [householdId], references: [id])
+  requester   User        @relation("Requester", fields: [requesterId], references: [id])
+  approver    User?       @relation("Approver", fields: [approverId], references: [id])
+  attachments RequestAttachment[]
+
+  @@map("support_requests")
+}
+
+model RequestAttachment {
+  id         String   @id @default(uuid())
+  requestId  String
+  fileName   String
+  fileUrl    String
+  fileType   String
+  uploadedAt DateTime @default(now())
+
+  request SupportRequest @relation(fields: [requestId], references: [id])
+
+  @@map("request_attachments")
+}
