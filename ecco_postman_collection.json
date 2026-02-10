@@ -1,0 +1,471 @@
+{
+    "info": {
+        "_postman_id": "ecco-cdms-collection",
+        "name": "ECCO CDMS API",
+        "description": "Collection for Community Development Management System (CDMS) backend",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "General",
+            "item": [
+                {
+                    "name": "Hello World",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "Register",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"username\": \"officer2\",\n    \"password\": \"password123\",\n    \"fullName\": \"Field Officer 2\",\n    \"role\": \"PROJECT_OFFICER\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/register",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "register"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Login",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "var jsonData = pm.response.json();",
+                                    "if (jsonData.access_token) {",
+                                    "    pm.environment.set(\"token\", jsonData.access_token);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"username\": \"admin\",\n    \"password\": \"password123\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/auth/login",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "auth",
+                                "login"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Beneficiary",
+            "item": [
+                {
+                    "name": "Get Admin Units",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/beneficiary/admin-units",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "beneficiary",
+                                "admin-units"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Admin Unit",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"code\": \"VN-33-01-02\",\n    \"name\": \"Phường Phú Hội\",\n    \"level\": 3,\n    \"parentCode\": \"VN-33-01\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/beneficiary/admin-unit",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "beneficiary",
+                                "admin-unit"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Households",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/beneficiary/households?locationCode=VN-33-01-01",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "beneficiary",
+                                "households"
+                            ],
+                            "query": [
+                                {
+                                    "key": "locationCode",
+                                    "value": "VN-33-01-01"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Household",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"householdCode\": \"HH-002\",\n    \"headName\": \"Trần Văn B\",\n    \"locationCode\": \"VN-33-01-01\",\n    \"povertyStatus\": \"Near Poor\",\n    \"membersCount\": 5\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/beneficiary/household",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "beneficiary",
+                                "household"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Project",
+            "item": [
+                {
+                    "name": "Get Projects",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/project/projects",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "project",
+                                "projects"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Donor",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"UNICEF\",\n    \"type\": \"International NGO\",\n    \"website\": \"https://www.unicef.org\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/project/donor",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "project",
+                                "donor"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Project",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"donorId\": \"REPLACE_WITH_DONOR_ID\",\n    \"name\": \"Water and Sanitation for Schools\",\n    \"code\": \"WASH-2024\",\n    \"budgetTotal\": 75000.00,\n    \"startDate\": \"2024-02-01T00:00:00Z\",\n    \"endDate\": \"2024-12-31T00:00:00Z\",\n    \"status\": \"Active\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/project/project",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "project",
+                                "project"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Milestone",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"projectId\": \"REPLACE_WITH_PROJECT_ID\",\n    \"name\": \"Phase 1: Planning\",\n    \"deadline\": \"2024-03-31T00:00:00Z\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/project/milestone",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "project",
+                                "milestone"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Disbursement",
+            "item": [
+                {
+                    "name": "Get Requests",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/disbursement/requests",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "disbursement",
+                                "requests"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Create Request",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"projectId\": \"REPLACE_WITH_PROJECT_ID\",\n    \"householdId\": \"REPLACE_WITH_HOUSEHOLD_ID\",\n    \"amountRequested\": 1000.00\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/disbursement/request",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "disbursement",
+                                "request"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Approve Request",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/disbursement/request/REPLACE_WITH_REQUEST_ID/approve",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "disbursement",
+                                "request",
+                                "REPLACE_WITH_REQUEST_ID",
+                                "approve"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Eco Survey",
+            "item": [
+                {
+                    "name": "Get Household Attributes",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/eco-survey/household/REPLACE_WITH_HOUSEHOLD_ID/attributes",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "eco-survey",
+                                "household",
+                                "REPLACE_WITH_HOUSEHOLD_ID",
+                                "attributes"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Add Attribute",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"householdId\": \"REPLACE_WITH_HOUSEHOLD_ID\",\n    \"name\": \"Land Ownership\",\n    \"value\": \"500m2\",\n    \"surveyDate\": \"2024-02-10T00:00:00Z\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/eco-survey/attribute",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "eco-survey",
+                                "attribute"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{token}}",
+                "type": "string"
+            }
+        ]
+    },
+    "event": [
+        {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        },
+        {
+            "listen": "test",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3000",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "type": "string"
+        }
+    ]
+}
